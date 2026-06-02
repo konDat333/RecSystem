@@ -1,0 +1,9 @@
+{
+  "k": 5,
+  "dataset": "demo users (alice, bob, carol) + 25 seed movies",
+  "results": [
+    {"model": "genre_baseline", "precision_at_k": 0.3, "recall_at_k": 1.0},
+    {"model": "content_only", "precision_at_k": 0.1, "recall_at_k": 0.5},
+    {"model": "als_hybrid", "precision_at_k": 0.3, "recall_at_k": 1.0}
+  ]
+}

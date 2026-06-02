@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    command: ["api"]
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/recsystem.db
+    volumes:
+      - recsystem-data:/app/data
+      - model-cache:/root/.cache/huggingface
+
+  ui:
+    build: .
+    command: ["ui"]
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      RECSYSTEM_API_URL: http://api:8000
+      DATABASE_URL: sqlite:////app/data/recsystem.db
+    depends_on:
+      - api
+    volumes:
+      - recsystem-data:/app/data
+
+volumes:
+  recsystem-data:
+  model-cache:

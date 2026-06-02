@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.recsystem.db
+recsystem.db
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+models_cache/
+.streamlit/
